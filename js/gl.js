@@ -94,7 +94,7 @@ export function createGL(canvas, { reduced }) {
     if (k === 3) placeThread();
   }
   function bez(p0, p1, p2, p3, t) { const a = 1 - t; return a * a * a * p0 + 3 * a * a * t * p1 + 3 * a * t * t * p2 + t * t * t * p3; }
-  /** a thin curved line of 5,200 particles from the top edge at 27% of the width down to the coral's foot */
+  /** a thin curved line of 5,200 particles from the top edge at 27% of the width down to the third object's foot */
   function placeThread() {
     const o = objs[3];
     if (!o || !o.place) return;

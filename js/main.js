@@ -1,5 +1,5 @@
 // The conductor. One clock drives every animation, so any change can start from whatever is on screen.
-//   0 hello (dot portrait)  1 about (jellyfish)  2 stack (nautilus)  3 now (coral)  4 work (photo sphere)
+//   0 hello (dot portrait)  1 about (lightbulb)  2 stack (code brackets)  3 now (paper plane)  4 work (photo sphere)
 import { WheelGate, STEPS, blockPath, clamp, easeInOut, easeOut, layoutFor, lerp, linear, smooth } from "./util.js";
 import { createSphere } from "./sphere.js";
 
@@ -164,7 +164,7 @@ function tick(now) {
     for (let k = 1; k <= 3; k++) {
       const o = s.o[k];
       o.form = blend(V["fm" + k] || 0, k === 1 && S.jelly ? 0.65 : 0.5); o.leave = V["lv" + k] || 0; o.hazeL = V["hz" + k] || 0; o.mode = S.mode[k];
-      // the icy band runs top to bottom in 1.35 s, every 2.4 s, on the jellyfish only
+      // a pulse of light runs down the bulb in 1.35 s, every 2.4 s
       const tt = (clock - S.bandT0) % 2.4;
       o.band = k === 1 && !reduced && S.cur === 1 && clock >= S.bandT0 && tt < 1.35 ? tt / 1.35 : -1;
     }
@@ -300,8 +300,6 @@ async function boot() {
   G.start();
   if (reduced) setNow("bust", 1); else anim("bust", 1, 0, 2.6, linear);
   S.ready = true;
-  // the stills are small: fetch them while the portrait assembles, build them once it is complete
-  ["jellyfish", "nautilus", "coral"].forEach((n) => fetch(`assets/${n}.webp`).catch(() => {}));
 }
 if (matchMedia("(pointer: coarse)").matches) $(".hero .hint").textContent = "Move the light · swipe to continue";
 boot();

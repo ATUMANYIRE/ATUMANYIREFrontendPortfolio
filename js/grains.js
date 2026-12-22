@@ -1,14 +1,15 @@
-// Particle objects: a still on a green background becomes hundreds of thousands of loose grains.
+// Particle objects: a painted shape becomes hundreds of thousands of loose grains.
 import { clamp, mulberry32 } from "./util.js";
+import { drawBulb, drawCode, drawPlane } from "./shapes.js";
 
 export const OBJECTS = [
   null,
-  { name: "jellyfish", url: "assets/jellyfish.webp", ratio: 1, dir: 1, seed: 7, hazeLeave: false },
-  { name: "nautilus", url: "assets/nautilus.webp", ratio: 1.75, dir: 1, seed: 11, hazeLeave: true },
-  { name: "coral", url: "assets/coral.webp", ratio: 1.1, dir: -1, seed: 19, hazeLeave: true, trim: 1165 },
+  { name: "idea", draw: drawBulb, ratio: 1, dir: 1, seed: 7, hazeLeave: false },
+  { name: "build", draw: drawCode, ratio: 0.8, dir: 1, seed: 11, hazeLeave: true },
+  { name: "launch", draw: drawPlane, ratio: 1, dir: -1, seed: 19, hazeLeave: true },
 ];
 
-// brightness -> colour. Dense cores stay deep green, rims turn frosted cream (the originals are navy and white).
+// brightness -> colour. Dense cores stay deep green, rims turn frosted cream.
 const RAMP = [[0, 40, 56, 48], [0.22, 66, 92, 80], [0.45, 104, 140, 126], [0.68, 160, 194, 178], [0.86, 214, 232, 216], [1, 246, 240, 220]];
 function ramp(b) {
   let i = 1;
@@ -21,23 +22,22 @@ function ramp(b) {
 const nextFrame = () => new Promise((r) => { const f = () => { r(); r = () => {}; }; requestAnimationFrame(f); setTimeout(f, 250); });
 
 /**
- * Reads the still through a hidden canvas and returns grain buffers. Work is cut into slices of getBudget() ms
+ * Paints the shape on a hidden canvas and returns grain buffers. Work is cut into slices of getBudget() ms
  * per frame (4 ms while the hero plays, 11 ms once it is complete), so the page never stalls.
  */
 export async function buildGrains(cfg, base, getBudget) {
   let t0 = performance.now();
   const slice = async () => { if (performance.now() - t0 > getBudget()) { await nextFrame(); t0 = performance.now(); } };
 
-  const blob = await (await fetch(cfg.url)).blob();
-  const bmp = await createImageBitmap(blob);
-  const W = 2048, H = Math.round((bmp.height * W) / bmp.width);
+  const W = 2048, H = 1360;
   const cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const ctx = cv.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(bmp, 0, 0, W, H);
-  bmp.close();
+  await slice();
+  cfg.draw(ctx, W, H);
+  await slice();
 
-  // pixels in strips of 64 rows; alpha from how far green sits above red and blue
+  // pixels in strips of 64 rows; the canvas alpha says where the shape is
   const px = new Uint8ClampedArray(W * H * 4);
   const alpha = new Uint8Array(W * H);
   const cand = new Uint32Array(W * H);
@@ -46,10 +46,8 @@ export async function buildGrains(cfg, base, getBudget) {
     const rows = Math.min(64, H - y0);
     px.set(ctx.getImageData(0, y0, W, rows).data, y0 * W * 4);
     for (let i = y0 * W, end = (y0 + rows) * W; i < end; i++) {
-      const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
-      const a = 1 - clamp((g - Math.max(r, b)) / 235);
-      alpha[i] = Math.round(a * 255);
-      if (a > 0.22) cand[nc++] = i;
+      alpha[i] = px[i * 4 + 3];
+      if (alpha[i] > 56) cand[nc++] = i;
     }
     await slice();
   }
@@ -67,13 +65,7 @@ export async function buildGrains(cfg, base, getBudget) {
     const a = alpha[idx] / 255;
     if (rng() > 1.15 * a * a) continue;
     let x = idx % W, y = (idx / W) | 0;
-    // the coral's trunk is cut with a ragged edge
-    if (cfg.trim && y > cfg.trim + 9 * Math.sin(x * 0.09) + 7 * Math.sin(x * 0.31 + 2) + (rng() - 0.5) * 6) continue;
-
-    // take the green out: divide by alpha, subtract what the green background added
-    const r = Math.min(255, px[idx * 4] / a), b = Math.min(255, px[idx * 4 + 2] / a);
-    let g = (px[idx * 4 + 1] - (1 - a) * 255) / a;
-    g = clamp(Math.min(g, (r + b) / 2 + 6), 0, 255);
+    const r = px[idx * 4], g = px[idx * 4 + 1], b = px[idx * 4 + 2];
     const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
     const c = ramp(lum);
     col[n * 4] = c[0] * 0.86 + r * 0.14; col[n * 4 + 1] = c[1] * 0.86 + g * 0.14; col[n * 4 + 2] = c[2] * 0.86 + b * 0.14; col[n * 4 + 3] = 255;
@@ -92,7 +84,7 @@ export async function buildGrains(cfg, base, getBudget) {
     n++;
   }
 
-  // centre on the box; the foot is where the object grows from (top of the jellyfish and shell, stem of the coral)
+  // centre on the box; the foot is where the object grows from (top of the bulb and the brackets, tail of the plane)
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, bw = x1 - x0, bh = y1 - y0;
   let fs = 0, fc = 0;
   for (let i = 0; i < n; i++) {
@@ -152,7 +144,7 @@ void main(){
   float haze = uMode > .5 ? 1. - smoothstep(.15, .9, age) : 0.;
   float hl = smoothstep(0., 1., clamp((uHazeL * 1.7 - n.y) / .35, 0., 1.));
   haze = max(haze, hl);
-  float shade = uMode > .5 ? 1. : mix(.42, 1., age);               // first jellyfish: dark, loose grains at the growing edge
+  float shade = uMode > .5 ? 1. : mix(.42, 1., age);               // the first object to form: dark, loose grains at the growing edge
   float flick = 1. + .13 * sin(uTime * (1.5 + r3 * 2.) + r0 * 40.) * uMotion;
   float spark = step(.985, r2) * step(.9, sin(uTime * 2. + r1 * 30.)) * uMotion;
   float bandv = uBand >= 0. ? exp(-pow((n.y - uBand) / .045, 2.)) : 0.;

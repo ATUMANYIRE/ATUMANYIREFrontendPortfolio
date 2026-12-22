@@ -27,7 +27,7 @@ test("21 frames, each with a thumbnail and a full picture, and NiseCart stays la
 });
 
 test("the assets the page needs are in the repo", () => {
-  for (const f of ["assets/bust.glb", "assets/jellyfish.webp", "assets/nautilus.webp", "assets/coral.webp"]) assert.ok(existsSync(f), f);
+  for (const f of ["assets/bust.glb"]) assert.ok(existsSync(f), f);
   const html = readFileSync("index.html", "utf8");
   for (const id of ["stage", "gl", "blk", "c0", "c1", "c2", "c3", "c4", "menu", "grid", "lit", "loader"]) assert.match(html, new RegExp(`id="${id}"`), id);
 });
