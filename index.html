@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darlen Atumanyire · Frontend developer in Kigali</title>
+<meta name="description" content="Portfolio of Darlen Atumanyire, a frontend developer in Kigali, Rwanda. Websites, a payments front end and a marketplace layer, shown on a dot-built portrait, particle objects and a sphere of screenshots.">
+<meta name="theme-color" content="#f0e5c8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script>
+/* sets the design unit before the first paint; js/util.js layoutFor() holds the same rule */
+(function () {
+  var W = innerWidth - 6, H = innerHeight - 6, tall = W < 1.05 * H, short = H < 520 && !tall;
+  var u = tall ? Math.min(W / 384, H / 838, 1.7) : short ? H / 600 : Math.min(W / 1434, H / 894);
+  var d = document.documentElement;
+  d.style.setProperty("--u", u + "px");
+  d.className = tall ? "tall" : short ? "short" : "wide";
+})();
+</script>
+</head>
+<body class="boot">
+
+<main id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="vig" aria-hidden="true"></div>
+  <svg id="blk" aria-hidden="true" focusable="false"><path d=""/></svg>
+
+  <!-- 0 · hello: the portrait made of 66,000 dots -->
+  <section class="ch hero show" id="c0" data-i="0">
+    <h1>Darlen Atumanyire</h1>
+    <p class="tagline">Frontend developer, Kigali</p>
+    <p class="hint">Move the light · scroll to continue</p>
+  </section>
+
+  <!-- 1 · about: jellyfish, block bottom right -->
+  <section class="ch od r" id="c1" data-i="1" aria-labelledby="t1" inert>
+    <figure class="sd photo pop" style="--d:1.97s;--len:.58s">
+      <img src="img/t/jd-mining-cover.jpg" width="840" height="525" alt="The JD Mining Consulting website, opening on a 3D mine">
+      <button class="play" type="button" aria-label="Play the tour of the sections" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="pl" d="M3 1.6v8.8L10.4 6z"/><path class="pa" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button>
+    </figure>
+    <p class="sd cap pop" style="--d:1.97s;--len:.58s">JD Mining: a 3D mine you scroll through</p>
+    <div class="sd glass g1 pop" style="--d:2.05s;--len:.73s">
+      <h3>Made to be used</h3>
+      <p><span class="s1">Responsive, readable, accessible.</span><br class="b"><span class="s2">Rwanda Coding Academy student.</span></p>
+    </div>
+    <span class="sd tag fadein" style="--d:2.74s">About</span>
+    <h2 class="sd hl" id="t1"><span class="ln"><span>Frontend,</span></span><span class="ln"><span>from Kigali.</span></span></h2>
+    <a class="sd btn reveal" href="Darlen-Atumanyire-Frontend-Developer.pdf">Résumé (PDF)</a>
+  </section>
+
+  <!-- 2 · stack: nautilus, mirrored, block bottom left -->
+  <section class="ch od l" id="c2" data-i="2" aria-labelledby="t2" inert>
+    <figure class="sd photo pop" style="--d:1.97s;--len:.58s">
+      <img src="img/t/coffer-cover.jpg" width="840" height="525" alt="The public site of Coffer, a payments product for Rwanda">
+      <button class="play" type="button" aria-label="Play the tour of the sections" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="pl" d="M3 1.6v8.8L10.4 6z"/><path class="pa" d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg></button>
+    </figure>
+    <p class="sd cap pop" style="--d:1.97s;--len:.58s">Coffer: 37 pages in Next.js</p>
+    <div class="sd glass g1 pop" style="--d:2.05s;--len:.73s">
+      <h3>A steady toolkit</h3>
+      <p><span class="s1">React, Next.js and TypeScript,</span><br class="b"><span class="s2">with GSAP and Three.js motion.</span></p>
+    </div>
+    <span class="sd tag fadein" style="--d:2.74s">Stack</span>
+    <h2 class="sd hl" id="t2"><span class="ln"><span>React, Next,</span></span><span class="ln"><span>&amp; Three.js.</span></span></h2>
+    <button class="sd btn reveal" type="button" data-go="4">See the work</button>
+  </section>
+
+  <!-- 3 · now: coral, block bottom right -->
+  <section class="ch od r" id="c3" data-i="3" aria-labelledby="t3" inert>
+    <div class="sd glass sig pop" style="--d:1.97s;--len:.58s">
+      <h3><i class="dot"></i>By the numbers</h3>
+      <div class="row"><div><b>6</b><span>websites online</span></div><canvas class="live" data-kind="sine" width="300" height="88" aria-hidden="true"></canvas></div>
+      <div class="row"><div><b>152</b><span>NiseCart unit tests</span></div><canvas class="live" data-kind="peaks" width="300" height="88" aria-hidden="true"></canvas></div>
+    </div>
+    <div class="sd glass g3 pop" style="--d:2.05s;--len:.73s">
+      <h3>Let's talk</h3>
+      <p><span class="s1">Frontend roles, internships,</span><br class="b"><span class="s2">and freelance projects.</span></p>
+    </div>
+    <div class="glass stats pop" style="--d:2.05s;--len:.73s">
+      <div><b>37</b><span>Coffer pages</span></div>
+      <div><b>4</b><span>site languages</span></div>
+      <div><b>3</b><span>NiseCart languages</span></div>
+    </div>
+    <span class="sd tag fadein" style="--d:2.74s">Available</span>
+    <h2 class="sd hl" id="t3"><span class="ln"><span>Open to</span></span><span class="ln"><span>new work.</span></span></h2>
+    <a class="sd btn reveal" href="mailto:atumanyiredarlen@gmail.com">Say hello</a>
+  </section>
+
+  <!-- 4 · work: the photo sphere -->
+  <section class="ch work" id="c4" data-i="4" aria-labelledby="t4" inert>
+    <div id="sphere" class="drag">
+      <div id="world">
+        <div id="orb"></div>
+        <h2 id="headline"><span class="inner" id="t4"><span class="w" style="--i:0">Things</span> <span class="w" style="--i:1">I've</span> <span class="w" style="--i:2">built</span></span></h2>
+      </div>
+    </div>
+    <p class="cue"><s></s>Drag to rotate</p>
+    <p class="colo">21 frames · 7 projects</p>
+  </section>
+
+  <div id="loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <svg id="ring" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    <span class="count" id="count">000</span>
+    <span class="lab" id="lab">66,000 dots</span>
+  </div>
+</main>
+
+<div id="grid" aria-label="All frames" inert><div class="rows"></div></div>
+
+<div id="lit" role="dialog" aria-modal="true" aria-labelledby="litTitle" inert>
+  <div class="scrim" data-close></div>
+  <div class="plate">
+    <div class="shot">
+      <img id="litImg" alt="">
+      <button class="close" type="button" data-close>Close</button>
+    </div>
+    <div class="meta">
+      <div><h2 id="litTitle"></h2><p class="where" id="litWhere"></p></div>
+      <div>
+        <p class="note" id="litNote"></p>
+        <p class="role" id="litRole"></p>
+        <ul class="stack" id="litStack"></ul>
+        <a class="visit" id="litLink" target="_blank" rel="noopener noreferrer">Visit the live site ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="menu" aria-label="Menu" inert>
+  <nav aria-label="Sections">
+    <a href="#c0" data-go="0">Hello</a>
+    <a href="#c1" data-go="1">About</a>
+    <a href="#c2" data-go="2">Stack</a>
+    <a href="#c3" data-go="3">Now</a>
+    <a href="#c4" data-go="4">Work</a>
+    <a href="#grid" data-grid>All frames</a>
+  </nav>
+  <p class="addr">Kigali, Rwanda · UTC+2<br>
+    <a href="mailto:atumanyiredarlen@gmail.com">atumanyiredarlen@gmail.com</a> ·
+    <a href="https://github.com/ATUMANYIRE" target="_blank" rel="noopener noreferrer">github.com/ATUMANYIRE</a> ·
+    <a href="Darlen-Atumanyire-Frontend-Developer.pdf">Résumé (PDF)</a></p>
+</div>
+
+<button id="gridBtn" type="button" aria-label="Toggle grid view" aria-pressed="false"><b></b><b></b><b></b><b></b></button>
+<div id="grain" aria-hidden="true"></div>
+<div id="frame" aria-hidden="true"></div>
+
+<header id="nav">
+  <a class="wm" href="#c0" data-go="0" aria-label="Darlen, back to the start">Darlen</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#c1" data-go="1">About</a>
+    <a href="#c2" data-go="2">Stack</a>
+    <a href="#c3" data-go="3">Now</a>
+    <a href="#c4" data-go="4">Work</a>
+  </nav>
+  <a class="pill" href="mailto:atumanyiredarlen@gmail.com">Get in touch</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+</header>
+
+<div id="dot" aria-hidden="true"></div>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#0f110d;color:#f0e5c8;font:16px Inter,sans-serif;z-index:999;text-align:center;padding:24px">Darlen Atumanyire, frontend developer in Kigali, Rwanda.<br>This portfolio needs JavaScript. Email: atumanyiredarlen@gmail.com</p></noscript>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

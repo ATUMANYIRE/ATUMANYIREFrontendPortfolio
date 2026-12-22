@@ -1,46 +1,39 @@
 # Darlen Atumanyire · Frontend developer
 
-My portfolio, built with Next.js, React, TypeScript and Tailwind CSS, with a poster-style design.
+My portfolio: one page, five chapters, plain HTML, CSS and JavaScript, with three.js as the only library.
 
-It has a home page, case studies for four projects and a résumé with a PDF download.
-Animation is plain CSS and a few lines of React, with no animation library.
+| Chapter | What it is |
+| --- | --- |
+| Hello | A portrait drawn from 66,000 glowing dots. The loader ring is the real download of the 3D model. The light follows your cursor and the head turns to look at it |
+| About, Stack, Now | A jellyfish, a nautilus and a coral, each built live from hundreds of thousands of grains read out of a still image. One scroll dissolves one object and forms the next. A cream block grows out of a corner and carries the headline. The cursor gently pushes the grains |
+| Work | 21 screenshots of 7 projects on a sphere. Drag to rotate, open the grid view, click a frame for the lightbox |
+
+Moving around: scroll, swipe, arrow keys, the nav links or the menu. One gesture moves one section. The play button tours the sections.
+It respects reduced motion, and works with no WebGL (the text and the sphere still do).
 
 ## Run it
 
-Needs Node 22.18 or newer, because the test and the résumé script read the TypeScript content file directly.
-
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm test         # checks the content file, the pictures and the résumé
-npm run build
+npm run dev      # http://localhost:4173 (any static server works)
+npm test         # content, gestures and geometry checks
 ```
+
+It is a static site: no build step. three.js 0.170.0 comes from jsDelivr through the import map in `index.html`.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
-| Contact details, projects, experience and skills | `data/projects.ts` |
-| Home page text | `app/page.tsx` |
-| Résumé profile and project lines | `app/resume/page.tsx` |
-| Design: colours, type and layout | `app/globals.css` |
-| Screenshots | `public/img/<project>/` |
+| Contact details, projects, skills | `js/content.js` |
+| The 21 frames (order, captions) | `js/frames.js` |
+| Words on each chapter | `index.html` |
+| Design tokens, layouts (wide, tall, short) | `css/site.css` |
+| Clock, chapters, gestures, menu | `js/main.js` |
+| Dot portrait / particle objects / renderer | `js/bust.js`, `js/grains.js`, `js/gl.js` |
+| Sphere, grid, lightbox | `js/sphere.js` |
+| Pure logic with tests (wheel gate, block outline, layout) | `js/util.js`, `test/site.test.mjs` |
+| Model and stills the particles are made from | `assets/` |
+| Screenshots (`img/<project>/`) and sphere thumbnails (`img/t/`) | `img/` |
 
-When you replace a screenshot, give it a new file name, so an old cached copy isn't shown.
-
-## Update the résumé PDF
-
-The "Download résumé" buttons serve `public/Darlen-Atumanyire-Frontend-Developer.pdf`.
-After changing anything the résumé shows, start the site, then run:
-
-```bash
-npm run resume                              # site on port 3000
-URL=http://localhost:3217 npm run resume    # any other port
-```
-
-It uses Google Chrome. Set `CHROME` to its path if it isn't in the usual place on a Mac.
-It reports an error if the résumé no longer fits on one page.
-
-## Put it online
-
-Import this repository at [vercel.com/new](https://vercel.com/new). No environment variables are needed.
+The poster-style Next.js version of this site is in git history (commit `d7e9449`).
+When you replace a screenshot, give it a new file name so an old cached copy isn't shown.
